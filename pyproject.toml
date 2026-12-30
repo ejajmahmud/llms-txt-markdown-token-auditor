@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llms-txt-markdown-token-auditor"
+version = "0.1.0"
+description = "Audits /llms.txt and /llms-full.txt files for spec structure (H1, blockquote summary, H2 sections, links), duplicate/broken paths, HTML boilerplate leakage, and token budgets"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+llms-txt-markdown-token-auditor = "llms_txt_markdown_token_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llms_txt_markdown_token_auditor*"]
